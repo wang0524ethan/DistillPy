@@ -26,7 +26,7 @@ ranges, and primary literature sources:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 # Physical / conversion constants
 R_GAS_J = 8.31446261815324       # J / (mol * K)
@@ -398,7 +398,7 @@ BINARY_SYSTEMS: Dict[str, BinarySystem] = {
 TURTON_CEPCI_BASE = 397.0     # Base year 2001 (Turton et al., Appendix A)
 DEFAULT_CEPCI = 797.9         # 2023 annual average CEPCI
 
-TURTON_EQUIPMENT = {
+TURTON_EQUIPMENT: Dict[str, Dict[str, Any]] = {
     "vertical_vessel": {
         "K1": 3.4974,
         "K2": 0.4485,

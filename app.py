@@ -19,7 +19,6 @@ from distillpy.plotting import (
     mpl_economic_tradeoff,
     mpl_mccabe_thiele,
     mpl_sensitivity_suite,
-    mpl_tornado,
     mpl_vle_diagram,
     plotly_economic_tradeoff,
     plotly_mccabe_thiele,
@@ -74,15 +73,12 @@ with st.sidebar:
         ["依倍數 R / R_min", "直接指定 R", "自動採用經濟最適 R_opt"],
         index=0,
     )
+    R_factor: float | None = None
+    R_manual: float | None = None
     if reflux_mode == "依倍數 R / R_min":
         R_factor = st.slider("回流比倍數 R / R_min", 1.05, 3.00, float(sys_def.default_R_factor), 0.05)
-        R_manual = None
     elif reflux_mode == "直接指定 R":
         R_manual = st.number_input("指定回流比 R = L/D", min_value=0.10, max_value=25.0, value=2.0, step=0.1)
-        R_factor = None
-    else:
-        R_factor = None
-        R_manual = None
 
     murphree_eff = st.slider("Murphree 氣相板效率 E_MV", 0.40, 1.00, 1.00, 0.05)
 

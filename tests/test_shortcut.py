@@ -1,7 +1,5 @@
 """Unit tests for distillpy.shortcut: Fenske-Underwood-Gilliland & Kirkbride."""
 
-import pytest
-
 from distillpy.data import get_system
 from distillpy.mccabe import design_column
 from distillpy.shortcut import compare_with_mccabe, gilliland_eduljee, gilliland_molokanov

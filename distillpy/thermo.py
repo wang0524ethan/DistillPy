@@ -110,7 +110,7 @@ class VLEModel:
     def __init__(
         self,
         system: BinarySystem,
-        model: Optional[VLEModelName] = None,
+        model: Optional[str] = None,
         P_kpa: float = P_ATM_KPA,
         n_grid: int = 201,
     ) -> None:
